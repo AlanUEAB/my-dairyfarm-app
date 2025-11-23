@@ -1,0 +1,62 @@
+.shop-selector {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.shop-selector label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.shop-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.shop-card {
+  padding: 1rem;
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.shop-card:hover {
+  border-color: #74b9ff;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.shop-card.selected {
+  border-color: #0984e3;
+  background: #f0f7ff;
+}
+
+.shop-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #2d3436;
+}
+
+.shop-info {
+  font-size: 0.9rem;
+}
+
+.shop-info p {
+  margin: 0.25rem 0;
+  color: #636e72;
+}
+
+.location {
+  color: #0984e3 !important;
+}
+
+.manager {
+  font-style: italic;
+}

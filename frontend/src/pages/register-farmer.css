@@ -1,0 +1,187 @@
+.new-farmer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.new-farmer-section label,
+.new-farmer-section input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.registration-type-selector {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.registration-type-selector button {
+  flex: 1;
+  padding: 1rem;
+  border: 2px solid #e9ecef;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.collection-times-section {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.collection-times-section h3 {
+  margin: 0 0 0.5rem 0;
+  color: #1a1a1a;
+}
+
+.helper-text {
+  margin: 0.5rem 0;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.collection-times-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checkbox-label:hover {
+  background: #f1f3f5;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+}
+
+.error-text {
+  color: #dc3545;
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+}
+
+.registration-type-selector button.active {
+  background: #0984e3;
+  color: white;
+  border-color: #0984e3;
+}
+
+.search-section {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.search-row input {
+  flex: 1;
+}
+
+.search-row button {
+  padding: 0.5rem 1rem;
+  background: #0984e3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search-row button:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.farmer-details {
+  background: #e3f2fd;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.farmer-details h3 {
+  margin: 0 0 0.5rem 0;
+  color: #2c3e50;
+}
+
+.farmer-details p {
+  margin: 0.25rem 0;
+  color: #2d3436;
+}
+
+
+.shop-details-section {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.shop-details-section label,
+.shop-details-section input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.shop-details-section h3 {
+  margin: 0 0 1rem 0;
+  color: #2c3e50;
+}
+
+.error {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 1rem;
+  border-radius: 4px;
+  margin: 1rem 0;
+}
+
+.form input {
+  margin-bottom: 1rem;
+}
+
+.form label {
+  color: #2d3436;
+  font-weight: 500;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 1rem;
+  background: #0984e3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+}

@@ -1,0 +1,82 @@
+.admin-dashboard {
+  padding: 2rem;
+  background-color: #f5f6fa;
+  min-height: calc(100vh - 64px);
+}
+
+.admin-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-header {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+.admin-title {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.admin-description {
+  margin: 0.5rem 0 0;
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.feature-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+}
+
+.feature-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.feature-description {
+  margin: 0.5rem 0 0;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+/* Registrations list */
+.registrations-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.reg-card { display:flex; justify-content:space-between; align-items:center; background:#fff; padding:12px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.05); }
+.reg-actions { display:flex; gap:8px; }
+.btn-small { padding:6px 10px; border-radius:6px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+.btn-small.approve { background:#2ecc71; color:#fff; border-color: #2ecc71; }
+.modal-backdrop { position:fixed; left:0; right:0; top:0; bottom:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:60; }
+.modal { background:#fff; padding:18px; border-radius:8px; width: 420px; max-width:94%; }
+.helper-text { color:#666; font-size:0.9rem; }

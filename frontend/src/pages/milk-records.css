@@ -1,0 +1,153 @@
+.summary-section {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.summary-section h3 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.farmer-search {
+  margin: 20px 0;
+  width: 100%;
+  max-width: 600px;
+}
+
+.search-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.farmer-item {
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.farmer-item:hover {
+  background-color: #f5f5f5;
+}
+
+.farmer-name {
+  font-weight: 500;
+}
+
+.farmer-id {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.load-button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.load-button:hover {
+  background-color: #0056b3;
+}
+
+.load-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.shop-summaries {
+  margin-top: 1rem;
+}
+
+.shop-summary {
+  background: white;
+  padding: 0.8rem;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+  border: 1px solid #e9ecef;
+}
+
+.shop-summary h5 {
+  margin: 0 0 0.5rem 0;
+  color: #2c3e50;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #e9ecef;
+  padding-bottom: 0.5rem;
+}
+
+.shop-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.5rem;
+}
+
+.shop-details p {
+  margin: 0.25rem 0;
+  color: #495057;
+}
+
+.shop-details strong {
+  color: #2c3e50;
+  margin-right: 0.5rem;
+}
+
+/* Table shop information styles */
+.shop-info {
+  padding: 0.25rem 0;
+}
+
+.shop-name {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.25rem;
+}
+
+.shop-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.shop-details small {
+  color: #666;
+}
+
+.shop-details .location {
+  color: #1a73e8;
+}
+
+.shop-details .manager {
+  color: #666;
+  font-style: italic;
+}

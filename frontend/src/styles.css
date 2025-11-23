@@ -1,0 +1,119 @@
+:root{
+	--bg:#f7fafc;
+	--card:#ffffff;
+	--accent:#2d6cdf;
+	--success:#16a34a;
+	--muted:#6b7280;
+	--danger:#dc2626;
+	--radius:8px;
+	--max-width:980px;
+}
+
+*{box-sizing:border-box}
+body {
+	font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	margin: 0;
+	background: var(--bg);
+	color: #111827;
+	-webkit-font-smoothing:antialiased;
+}
+
+.container{max-width:var(--max-width);margin:0 auto;padding:16px}
+.page{max-width:820px;margin:24px auto;padding:20px;background:var(--card);border-radius:var(--radius);box-shadow:0 1px 4px rgba(16,24,40,0.06)}
+
+.welcome h1{margin:0 0 6px 0;font-size:20px}
+.welcome p{margin:0 0 16px 0;color:var(--muted)}
+
+.form{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+label{font-size:14px;color:var(--muted)}
+input,select,textarea{padding:10px 12px;font-size:15px;border:1px solid #e5e7eb;border-radius:6px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(45,108,223,0.08)}
+button{padding:10px 14px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-weight:600}
+button[disabled]{opacity:0.6;cursor:not-allowed}
+
+.app-header{background:linear-gradient(90deg,#ffffffcc,#f8fafc);border-bottom:1px solid #eef2f7}
+.app-header .container{display:flex;align-items:center;justify-content:space-between}
+.brand a{font-size:18px;color:var(--accent);text-decoration:none;font-weight:700}
+.header-right{display:flex;align-items:center;gap:12px}
+.logged-in{color:#0f172a;font-size:14px}
+.btn-logout{background:transparent;color:var(--accent);border:1px solid transparent;padding:6px 10px;border-radius:6px;cursor:pointer}
+.btn-logout:hover{background:rgba(45,108,223,0.06)}
+
+.dashboard-banner{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.dashboard-banner .user-info{display:flex;align-items:center;gap:8px}
+
+.table{width:100%;border-collapse:collapse;margin-top:12px}
+.table th,.table td{border:1px solid #e6edf3;padding:10px;text-align:left}
+
+.error{color:var(--danger);margin-top:8px}
+
+@media (max-width:640px){
+	.container{padding:12px}
+	.page{margin:12px}
+	.brand a{font-size:16px}
+	.welcome h1{font-size:18px}
+}
+
+/* Small UI polish */
+.hero{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px;border-radius:8px;background:linear-gradient(180deg,rgba(45,108,223,0.06),rgba(45,108,223,0.03));border:1px solid rgba(45,108,223,0.06)}
+.primary-btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:none;font-weight:600;cursor:pointer}
+.primary-btn:active{transform:translateY(1px)}
+.muted-link{color:var(--muted);text-decoration:none;font-size:14px}
+.muted-link:hover{text-decoration:underline}
+
+/* Dashboard grid/cards */
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:12px}
+.card{background:var(--card);border:1px solid #eef2f7;padding:16px;border-radius:10px;box-shadow:0 1px 3px rgba(16,24,40,0.04);display:flex;flex-direction:column;justify-content:space-between;min-height:110px}
+.card h3{margin:0 0 8px 0;font-size:16px}
+.card p{margin:0 0 12px 0;color:var(--muted);font-size:14px}
+.card-actions{text-align:right}
+.card-actions .muted-link{font-weight:600;color:var(--accent)}
+
+.card .muted-link:hover{text-decoration:none}
+
+/* Card hover lift */
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 8px 20px rgba(16,24,40,0.12)}
+
+/* Small icon inside card */
+.card-top{display:flex;align-items:center;gap:10px}
+.card-icon{width:36px;height:36px;border-radius:8px;background:rgba(45,108,223,0.06);display:flex;align-items:center;justify-content:center;font-size:18px}
+
+/* Stats row */
+.stats-row{display:flex;gap:12px;margin-bottom:12px}
+.stats-card{flex:1;display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.6));border:1px solid #eef2f7}
+.stats-icon{font-size:20px}
+.stats-body{display:flex;flex-direction:column}
+.stats-value{font-weight:700;font-size:18px}
+.stats-label{font-size:13px;color:var(--muted)}
+
+/* center stats row for single card and tighten layout */
+.stats-row{justify-content:center}
+.stats-card{max-width:320px}
+.stats-link{margin-top:8px;background:transparent;border:none;color:var(--accent);font-size:13px;cursor:pointer;text-decoration:underline;padding:0}
+
+/* stats link icon + badge */
+.stats-link{display:inline-flex;align-items:center;gap:8px;padding:6px;border-radius:6px}
+.stats-link-icon{font-size:16px}
+.badge{background:var(--accent);color:#fff;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px}
+
+/* click animation and tooltip hint */
+.stats-link{transition:transform .12s ease,box-shadow .12s ease}
+.stats-link:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(16,24,40,0.08)}
+.stats-link:active{transform:translateY(0)}
+
+/* Primary button used in cards */
+.primary-btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;border:none;font-weight:700;cursor:pointer}
+.primary-btn:hover{opacity:0.95}
+
+/* Secondary button variant (used for Create Manager Account) */
+.secondary-btn{background:var(--success);color:#fff;padding:8px 12px;border-radius:8px;border:none;font-weight:700;cursor:pointer}
+.secondary-btn:hover{opacity:0.95}
+
+/* Table action buttons */
+.table td button{margin-right:8px;padding:6px 10px;border-radius:6px;border:1px solid transparent;background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
+.table td button:last-child{margin-right:0}
+.table td button:active{transform:translateY(1px)}
+
+.danger-btn{background:var(--danger);border-color:rgba(220,38,38,0.1)}
+.muted-btn{background:#f3f4f6;color:#111;border:1px solid #ececec}

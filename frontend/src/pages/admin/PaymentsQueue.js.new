@@ -1,0 +1,299 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import api from '../../api';
+import './admin-payment-management.css';
+
+// PaymentsQueue shows approved MPESA/Bank payments waiting for processing
+export default function PaymentsQueue() {
+  const navigate = useNavigate();
+  const [payments, setPayments] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [processing, setProcessing] = useState(false);
+  const [selected, setSelected] = useState(new Set());
+  const [selectAll, setSelectAll] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [filters, setFilters] = useState({
+    shopId: '',
+    startDate: '',
+    endDate: ''
+  });
+  const [shops, setShops] = useState([]);
+
+  useEffect(() => {
+    loadData();
+  }, [filters]);
+
+  useEffect(() => {
+    if (payments.length > 0) {
+      if (selectAll) {
+        setSelected(new Set(payments.map(p => p._id)));
+      } else {
+        setSelected(new Set());
+      }
+    }
+  }, [selectAll, payments]);
+
+  const loadData = async () => {
+    setLoading(true);
+    try {
+      const [paymentsRes, shopsRes] = await Promise.all([
+        api.adminGetPaymentQueue(filters),
+        api.adminGetShops()
+      ]);
+      
+      setPayments(paymentsRes.data || []);
+      setShops(shopsRes.data || []);
+    } catch (error) {
+      console.error('Error loading payment queue:', error);
+      alert(error.message || 'Failed to load payments');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleFilterChange = (e) => {
+    const { name, value } = e.target;
+    setFilters(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleProcessPayment = async (paymentId) => {
+    const payment = payments.find(p => p._id === paymentId);
+    if (!payment) return;
+
+    const reference = window.prompt('Enter transaction reference (e.g., MPESA confirmation code)');
+    if (reference === null) return;
+
+    try {
+      setProcessing(true);
+      await api.post(`/payments/${paymentId}/initiate`, {
+        method: payment.paymentMethod,
+        transactionReference: reference
+      });
+      await loadData();
+      alert('Payment processed successfully');
+    } catch (err) {
+      console.error('Error processing payment:', err);
+      alert(err?.response?.data?.message || err?.message || 'Failed to process payment');
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const handleBulkPayments = () => {
+    navigate('/admin/payments/bulk');
+  };
+
+  const handleViewHistory = () => {
+    navigate('/admin/payments/history');
+  };
+
+  const handleRefresh = () => loadData();
+
+  const toggleSelectAll = () => {
+    setSelectAll(!selectAll);
+  };
+
+  const toggleSelect = (paymentId) => {
+    const newSelected = new Set(selected);
+    if (newSelected.has(paymentId)) {
+      newSelected.delete(paymentId);
+    } else {
+      newSelected.add(paymentId);
+    }
+    setSelected(newSelected);
+    setSelectAll(newSelected.size === payments.length);
+  };
+
+  const processBulkPayments = async () => {
+    if (selected.size === 0) return;
+
+    const reference = window.prompt('Enter transaction reference for bulk payments');
+    if (reference === null) return;
+
+    try {
+      setProcessing(true);
+      const selectedPayments = payments.filter(p => selected.has(p._id));
+      await Promise.all(selectedPayments.map(payment => 
+        api.post(`/payments/${payment._id}/initiate`, {
+          method: payment.paymentMethod,
+          transactionReference: reference
+        })
+      ));
+      setSelected(new Set());
+      setSelectAll(false);
+      await loadData();
+      alert('Bulk payments processed successfully');
+    } catch (err) {
+      console.error('Error processing bulk payments:', err);
+      alert(err?.response?.data?.message || err?.message || 'Failed to process bulk payments');
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const formatDate = (dateString) => {
+    try {
+      return new Date(dateString).toLocaleDateString();
+    } catch (e) {
+      return '';
+    }
+  };
+
+  const formatCurrency = (amount) => `KSH ${Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+  return (
+    <div className="page payment-queue">
+      <div className="page-header">
+        <h2>Payment Queue</h2>
+        <div className="actions">
+          <button onClick={handleBulkPayments} className="action-btn bulk">
+            Bulk Process Mode
+          </button>
+          <button onClick={handleViewHistory} className="action-btn history">
+            View History
+          </button>
+        </div>
+      </div>
+
+      <div className="filters">
+        <div className="flex items-center gap-4">
+          <h3 className="text-sm text-gray-600">Approved payments ready for processing</h3>
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={selectAll}
+              onChange={toggleSelectAll}
+              disabled={payments.length === 0 || processing}
+            />
+            Select all
+          </label>
+          <button 
+            className="btn btn-secondary"
+            onClick={() => setCompact(c => !c)}
+            disabled={processing}
+          >
+            {compact ? 'Expanded' : 'Compact'}
+          </button>
+        </div>
+        
+        <div className="filter-controls">
+          <select 
+            name="shopId" 
+            value={filters.shopId} 
+            onChange={handleFilterChange}
+            className="filter-select"
+            disabled={processing}
+          >
+            <option value="">All Shops</option>
+            {shops.map(shop => (
+              <option key={shop._id} value={shop._id}>{shop.name}</option>
+            ))}
+          </select>
+
+          <input
+            type="date"
+            name="startDate"
+            value={filters.startDate}
+            onChange={handleFilterChange}
+            className="filter-date"
+            disabled={processing}
+          />
+
+          <input
+            type="date"
+            name="endDate"
+            value={filters.endDate}
+            onChange={handleFilterChange}
+            className="filter-date"
+            disabled={processing}
+          />
+        </div>
+
+        <div className="action-controls">
+          <button
+            onClick={processBulkPayments}
+            disabled={selected.size === 0 || processing}
+            className="process-selected-btn"
+          >
+            Process Selected ({selected.size})
+          </button>
+          <button
+            onClick={handleRefresh}
+            disabled={loading || processing}
+            className="refresh-btn"
+          >
+            {loading ? 'Refreshing...' : 'Refresh Queue'}
+          </button>
+        </div>
+      </div>
+
+      <div className="payments-content">
+        {loading ? (
+          <div className="loading-state">
+            <div className="spinner"></div>
+            <span>Loading payments...</span>
+          </div>
+        ) : payments.length === 0 ? (
+          <div className="empty-state">
+            <div className="icon">📋</div>
+            <h3>No Payments Found</h3>
+            <p>There are no payments waiting for processing at this time.</p>
+          </div>
+        ) : (
+          <div className={`payments-grid ${compact ? 'compact' : ''}`}>
+            {payments.map(payment => {
+              const shop = shops.find(s => s._id === payment.shopId);
+              return (
+                <div key={payment._id} className="payment-card">
+                  <div className="card-selection">
+                    <input
+                      type="checkbox"
+                      checked={selected.has(payment._id)}
+                      onChange={() => toggleSelect(payment._id)}
+                      disabled={processing}
+                    />
+                  </div>
+                  
+                  <div className="card-content">
+                    <div className="card-header">
+                      <h3>{shop?.name || 'Unknown Shop'}</h3>
+                      <span className={`payment-method ${payment.paymentMethod?.toLowerCase()}`}>
+                        {payment.paymentMethod}
+                      </span>
+                    </div>
+                    
+                    <div className="card-details">
+                      <p className="farmer">
+                        {payment.farmerId?.firstName} {payment.farmerId?.lastName}
+                      </p>
+                      <p className="amount">{formatCurrency(payment.totalAmount)}</p>
+                      <p className="period">
+                        {formatDate(payment.periodStart)} - {formatDate(payment.periodEnd)}
+                      </p>
+                    </div>
+                    
+                    <div className="card-footer">
+                      <span className={`status ${payment.status.toLowerCase()}`}>
+                        {payment.status}
+                      </span>
+                      <button
+                        onClick={() => handleProcessPayment(payment._id)}
+                        disabled={processing}
+                        className="process-btn"
+                      >
+                        Process Payment
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,11 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import PaymentsQueue from './PaymentsQueue';
+
+// AdminPaymentManagement now just wraps PaymentsQueue component
+function AdminPaymentManagement() {
+  const navigate = useNavigate();
+  return <PaymentsQueue />;
+}
+
+export default AdminPaymentManagement;

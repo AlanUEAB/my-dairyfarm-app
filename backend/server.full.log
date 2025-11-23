@@ -1,0 +1,45 @@
+Server running on port 5011
+✅ MongoDB Connected
+2025-11-07T10:37:47.315Z GET /api/test/ping
+CORS check for origin: undefined
+No origin, allowing
+2025-11-07T10:37:57.797Z POST /api/auth/login
+CORS check for origin: undefined
+No origin, allowing
+auth/login incoming {
+  headers: {
+    accept: 'application/json, text/plain, */*',
+    'content-type': 'application/json',
+    'user-agent': 'axios/1.13.2',
+    'content-length': '43',
+    'accept-encoding': 'gzip, compress, deflate, br',
+    host: 'localhost:5011',
+    connection: 'keep-alive'
+  },
+  body: { username: 'admin', password: 'adminpass' }
+}
+Looking for user: admin
+User found, checking password...
+2025-11-07T10:37:59.447Z GET /api/shops
+CORS check for origin: undefined
+No origin, allowing
+2025-11-07T10:38:54.713Z POST /api/auth/login
+CORS check for origin: undefined
+No origin, allowing
+auth/login incoming {
+  headers: {
+    accept: 'application/json, text/plain, */*',
+    'content-type': 'application/json',
+    'user-agent': 'axios/1.13.2',
+    'content-length': '43',
+    'accept-encoding': 'gzip, compress, deflate, br',
+    host: 'localhost:5011',
+    connection: 'keep-alive'
+  },
+  body: { username: 'admin', password: 'adminpass' }
+}
+Looking for user: admin
+User found, checking password...
+2025-11-07T10:38:55.899Z GET /api/shops
+CORS check for origin: undefined
+No origin, allowing

@@ -1,0 +1,89 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+require('dotenv').config();
+
+// Import all models at startup
+require('./models/user');
+require('./models/farmer');
+require('./models/milkrecord');
+require('./models/payment');
+require('./models/shop');
+require('./models/suggestion');
+
+const app = express();
+
+// Middleware
+// Allow requests from the frontend with credentials (cookies/session).
+// When credentials are used, Access-Control-Allow-Origin must be a specific origin
+// (cannot be '*'). Read from env to make this configurable for other environments.
+// In development we allow localhost with any port to make it easier to run the dev server
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+const allowedOrigins = Array.isArray(process.env.FRONTEND_URLS)
+  ? process.env.FRONTEND_URLS
+  : (process.env.FRONTEND_URLS || FRONTEND_URL).split(',').map(s => s.trim());
+
+app.use(cors({
+  origin: function(origin, callback) {
+    // Allow requests with no origin (eg. curl, mobile apps)
+    if (!origin) return callback(null, true);
+    // Allow configured origins
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    // Allow localhost origins in development (any port)
+    try {
+      const u = new URL(origin);
+      if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') return callback(null, true);
+    } catch (e) {
+      // ignore
+    }
+    return callback(new Error('CORS policy: This origin is not allowed'), false);
+  },
+  credentials: true
+}));
+app.use(express.json());
+
+// Database connection
+const { connectDB } = require('./config/db');
+connectDB();
+
+// Routes
+app.use('/api/auth', require('./routes/authroutes'));
+app.use('/api/farmers', require('./routes/farmerroutes'));
+app.use('/api/milk', require('./routes/milkroutes'));
+app.use('/api/payments', require('./routes/paymentroutes'));
+app.use('/api/bulk-payments', require('./routes/bulkPaymentRoutes'));
+app.use('/api/reports', require('./routes/reportroutes'));
+app.use('/api/notifications', require('./routes/notificationroutes'));
+app.use('/api/suggestions', require('./routes/suggestionRoutes'));
+app.use('/api/shops', require('./routes/shopRoutes'));
+app.use('/api/admin', require('./routes/adminRoutes'));
+
+// Basic route
+app.get('/', (req, res) => {
+  res.json({ message: 'DairyFarm API is running!' });
+});
+
+// Error handling
+const errorHandler = require('./middleware/errorHandler');
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5011;
+
+// Start server and handle startup errors (EADDRINUSE etc.)
+const server = app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`✅ CORS allowed origin: ${FRONTEND_URL}`);
+});
+
+server.on('error', (err) => {
+  if (err && err.code === 'EADDRINUSE') {
+    console.error(`❌ Port ${PORT} is already in use. Please free the port or set a different PORT environment variable before starting the server.`);
+    console.error('You can find and kill the process holding the port with these PowerShell commands:');
+    console.error('  netstat -ano | findstr :' + PORT);
+    console.error('  tasklist /FI "PID eq <pid>"');
+    console.error('  taskkill /PID <pid> /F');
+    process.exit(1);
+  }
+  console.error('Server error:', err);
+  process.exit(1);
+});

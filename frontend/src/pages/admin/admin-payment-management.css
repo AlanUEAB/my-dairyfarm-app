@@ -1,0 +1,1010 @@
+.confirm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+.confirm-modal {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  width: 420px;
+  max-width: calc(100% - 32px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+.confirm-modal-title { font-size: 1.125rem; margin: 0 0 8px; }
+.confirm-modal-body { color: #4b5563; margin-bottom: 12px; }
+.confirm-modal-actions { display:flex; gap:8px; justify-content:flex-end; }
+.btn { padding: 8px 12px; border-radius:6px; cursor:pointer; border: none; }
+.btn-primary { background: #2563eb; color: white; }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-secondary { background: #e5e7eb; color: #111827; }
+
+/* Payment Detail Page */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.detail-card {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+}
+
+.detail-card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.info-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-item label {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.info-item span {
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.info-item .amount {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #047857;
+}
+
+.info-item .method {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.info-item .method.mpesa {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.info-item .method.bank {
+  background-color: #def7ec;
+  color: #047857;
+}
+
+.info-item .method.cash {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.actions-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.process-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.process-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.process-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.process-btn.full-width {
+  width: 100%;
+}
+
+/* Card animation and compact variant */
+.admin-cards-grid { display: grid; grid-template-columns: repeat(1, minmax(0,1fr)); gap: 16px; }
+@media(min-width:768px){ .admin-cards-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media(min-width:1024px){ .admin-cards-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.admin-card { background:white; border-radius:8px; overflow:hidden; box-shadow: 0 3px 8px rgba(15,23,42,0.06); transform: translateY(0); transition: transform .18s ease, box-shadow .18s ease; }
+.admin-card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(15,23,42,0.12); }
+.admin-card.compact { padding: 8px; }
+.admin-card .card-body { padding: 12px; }
+.admin-card.compact .card-body { padding: 8px; font-size: 13px; }
+.card-header { padding: 10px 12px; background:#f8fafc; display:flex; justify-content:space-between; align-items:start; }
+.card-checkbox { position: absolute; left: 10px; top: 10px; z-index: 2; }
+.card-wrapper { position: relative; }
+.compact-row { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+.fade-in-up { animation: fadeInUp .28s ease both; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity:1; transform: translateY(0);} }
+
+/* Bulk Payments Page */
+.bulk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin: 1rem 0;
+}
+
+.selection-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.select-all {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.selected-count {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.selected-total {
+  font-weight: 600;
+  color: #047857;
+}
+
+.payments-table {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.payments-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.payments-table th,
+.payments-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.payments-table th {
+  background-color: #f8fafc;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.payments-table td.amount {
+  font-family: monospace;
+  font-weight: 500;
+}
+
+.payments-table .payment-method {
+  white-space: nowrap;
+}
+
+.payments-table .status-badge {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.payments-table .status-badge.pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.payments-table .status-badge.approved {
+  background-color: #def7ec;
+  color: #047857;
+}
+
+.payments-table .status-badge.confirmed {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.payments-table tr:hover {
+  background-color: #f8fafc;
+}
+
+.payments-table td input[type="checkbox"] {
+  margin: 0;
+}
+
+/* Payment History Page */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.stat-card {
+  background-color: white;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.stat-card .stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.stat-card.amount .stat-value {
+  color: #047857;
+}
+
+.stat-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.breakdown-item .label {
+  color: #6b7280;
+}
+
+.breakdown-item .value {
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.payment-history .filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.payment-history .filter-select,
+.payment-history .filter-date {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  background-color: white;
+  color: #1f2937;
+}
+
+.payment-history .filter-select:focus,
+.payment-history .filter-date:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px #2563eb;
+}
+
+.payment-history .action-btn {
+  background-color: #2563eb;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.payment-history .action-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.payment-history .action-btn + .action-btn {
+  margin-left: 0.5rem;
+}
+
+/* Payment Queue Grid Layout */
+
+.payment-queue .page-header {
+  margin-bottom: 24px;
+}
+
+.payment-queue .header-subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 8px 0 16px 0;
+}
+
+.payment-queue .actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.payment-queue .action-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.payment-queue .action-btn.bulk {
+  background: #3b82f6;
+  color: white;
+}
+
+.payment-queue .action-btn.bulk:hover {
+  background: #2563eb;
+}
+
+.payment-queue .action-btn.history {
+  background: #8b5cf6;
+  color: white;
+}
+
+.payment-queue .action-btn.history:hover {
+  background: #7c3aed;
+}
+
+/* Selected Summary */
+
+.selected-summary {
+  background: linear-gradient(135deg, #e0f2fe 0%, #cffafe 100%);
+  border: 2px solid #06b6d4;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+
+.selected-summary h3 {
+  margin: 0 0 8px 0;
+  color: #0369a1;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.selected-summary .selected-total {
+  color: #0c4a6e;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Filters */
+
+.payment-queue .filters {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.payment-queue .filter-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.payment-queue .filter-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.payment-queue .filter-select,
+.payment-queue .filter-date {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background: white;
+}
+
+.payment-queue .filter-select:focus,
+.payment-queue .filter-date:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.payment-queue .action-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.payment-queue .process-selected-btn,
+.payment-queue .refresh-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.payment-queue .process-selected-btn {
+  background: #10b981;
+  color: white;
+}
+
+.payment-queue .process-selected-btn:hover:not(:disabled) {
+  background: #059669;
+}
+
+.payment-queue .process-selected-btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+.payment-queue .refresh-btn {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.payment-queue .refresh-btn:hover:not(:disabled) {
+  background: #e5e7eb;
+}
+
+.payment-queue .refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Payment List Grid */
+
+.payment-list {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.payment-list-header {
+  display: grid;
+  grid-template-columns: 180px 80px 140px 120px 100px 160px 100px 140px;
+  gap: 16px;
+  padding: 16px;
+  background: #f3f4f6;
+  font-weight: 600;
+  color: #374151;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid #e5e7eb;
+  align-items: center;
+}
+
+.payment-row {
+  display: grid;
+  grid-template-columns: 180px 80px 140px 120px 100px 160px 100px 140px;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  align-items: center;
+  transition: background-color 0.2s ease;
+}
+
+.payment-row:hover {
+  background-color: #f9fafb;
+}
+
+.payment-row.approved {
+  background-color: #f0fdf4;
+}
+
+.payment-row.initiated {
+  background-color: #eff6ff;
+}
+
+.payment-row.confirmed {
+  background-color: #ecfdf5;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.checkbox-label span {
+  flex: 1;
+}
+
+.shop-name {
+  font-weight: 500;
+  color: #111827;
+}
+
+.payment-shop {
+  text-align: center;
+}
+
+.shop-badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.payment-farmer {
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+.payment-amount {
+  font-weight: 600;
+  color: #059669;
+  font-size: 0.95rem;
+}
+
+.payment-method {
+  display: flex;
+  justify-content: center;
+}
+
+.method-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.method-badge.mpesa {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.method-badge.bank {
+  background: #def7ec;
+  color: #047857;
+}
+
+.method-badge.cash {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.payment-period {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.payment-status {
+  display: flex;
+  justify-content: center;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.approved {
+  background: #def7ec;
+  color: #047857;
+}
+
+.status-badge.initiated {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-badge.confirmed {
+  background: #ecfdf5;
+  color: #0891b2;
+}
+
+.payment-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.payment-actions .action-btn {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.payment-actions .action-btn.initiate {
+  background: #3b82f6;
+  color: white;
+}
+
+.payment-actions .action-btn.initiate:hover {
+  background: #2563eb;
+}
+
+.payment-actions .action-btn.confirm {
+  background: #10b981;
+  color: white;
+}
+
+.payment-actions .action-btn.confirm:hover {
+  background: #059669;
+}
+
+.payment-actions .action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading-state,
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #6b7280;
+}
+
+.loading-state .spinner {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e5e7eb;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.empty-state .icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.empty-state .empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  margin: 12px 0;
+  color: #111827;
+  font-size: 1.125rem;
+}
+
+.empty-state p {
+  margin: 8px 0 4px 0;
+  color: #111827;
+  font-weight: 500;
+}
+
+.empty-state small {
+  color: #9ca3af;
+  display: block;
+}
+
+/* ========== FARMER PAYMENT LIST STYLES ========== */
+
+.farmer-payment-list {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+.farmer-list-header {
+  display: grid;
+  grid-template-columns: 60px 200px 150px 140px 180px 120px;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #f3f4f6;
+  border-bottom: 2px solid #e5e7eb;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.95rem;
+  align-items: center;
+}
+
+.farmer-payment-row {
+  display: grid;
+  grid-template-columns: 60px 200px 150px 140px 180px 120px;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f3f4f6;
+  align-items: center;
+  background: white;
+  transition: background-color 0.2s ease;
+}
+
+.farmer-payment-row:hover {
+  background: #fafbfc;
+}
+
+.col-checkbox {
+  display: flex;
+  justify-content: center;
+}
+
+.farmer-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #3b82f6;
+}
+
+.farmer-checkbox:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.col-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.col-name strong {
+  color: #111827;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.shop-info {
+  color: #9ca3af;
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+.col-amount {
+  text-align: right;
+}
+
+.amount-value {
+  color: #10b981;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.col-method {
+  display: flex;
+  justify-content: center;
+}
+
+.method-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  min-width: 90px;
+}
+
+.method-badge.mpesa {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.method-badge.bank {
+  background: #def7ec;
+  color: #047857;
+}
+
+.method-badge.cash {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.method-badge.unknown {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.col-account {
+  text-align: center;
+}
+
+.account-info {
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-family: 'Courier New', monospace;
+}
+
+.col-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.action-btn.approve {
+  padding: 8px 16px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.action-btn.approve:hover:not(:disabled) {
+  background: #2563eb;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.action-btn.approve:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Select All Checkbox Label */
+.select-all-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  user-select: none;
+}
+
+.select-all-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #3b82f6;
+}
+
+.select-all-label input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.select-all-label:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .farmer-list-header,
+  .farmer-payment-row {
+    grid-template-columns: 50px 160px 120px 100px 140px 100px;
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+
+  .col-name strong {
+    font-size: 0.9rem;
+  }
+
+  .shop-info {
+    font-size: 0.75rem;
+  }
+
+  .method-badge {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    min-width: auto;
+  }
+
+  .action-btn.approve {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .farmer-list-header,
+  .farmer-payment-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .farmer-list-header {
+    display: none;
+  }
+
+  .farmer-payment-row {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  .farmer-payment-row::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6b7280;
+    font-size: 0.8rem;
+  }
+
+  .col-checkbox,
+  .col-name,
+  .col-amount,
+  .col-method,
+  .col-account,
+  .col-actions {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .col-amount {
+    text-align: left;
+  }
+
+  .action-btn.approve {
+    width: 100%;
+  }
+}

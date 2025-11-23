@@ -1,0 +1,159 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import api from '../api';
+import './farmer-milk-records.css';
+
+export default function FarmerMilkRecords() {
+  const [records, setRecords] = useState([]);
+  const [farmerDetails, setFarmerDetails] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+  const user = JSON.parse(sessionStorage.getItem('user') || 'null');
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        // First get the farmer's details including collection times
+        const farmerRes = await api.get(`/farmers/${user.id}`);
+        setFarmerDetails(farmerRes.data);
+
+        // Then get milk records for the current farmer
+        const recordsRes = await api.get(`/milk/farmer/${user.id}`);
+        setRecords(recordsRes.data || []);
+      } catch (err) {
+        console.error('Error loading data:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (user && user.role === 'farmer') {
+      loadData();
+    } else {
+      navigate('/dashboard');
+    }
+  }, [user, navigate]);
+
+  // Helper function to format time
+  const formatTime = (timeStr) => {
+    try {
+      return new Date(`1970-01-01T${timeStr}`).toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: true
+      });
+    } catch (e) {
+      return timeStr;
+    }
+  };
+
+  if (loading) {
+    return <div className="loading">Loading your records...</div>;
+  }
+
+  return (
+    <div className="page milk-records">
+      <div className="records-header">
+        <h2>My Milk Records</h2>
+        {farmerDetails && (
+          <div className="collection-times">
+            <div className="time-slot">
+              <span className="label">First Collection:</span>
+              <span className="time">{formatTime(farmerDetails.firstCollectionTime)}</span>
+            </div>
+            <div className="time-slot">
+              <span className="label">Second Collection:</span>
+              <span className="time">{formatTime(farmerDetails.secondCollectionTime)}</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="record-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>
+                First Collection<br/>
+                <small>{farmerDetails ? formatTime(farmerDetails.firstCollectionTime) : ''}</small>
+              </th>
+              <th>
+                Second Collection<br/>
+                <small>{farmerDetails ? formatTime(farmerDetails.secondCollectionTime) : ''}</small>
+              </th>
+              <th>Daily Total (L)</th>
+              <th>Current Rate/L (KSH)</th>
+              <th>Daily Amount (KSH)</th>
+              <th>Recorded By</th>
+            </tr>
+          </thead>
+          <tbody>
+            {records.length === 0 ? (
+              <tr>
+                <td colSpan="7" className="no-records">
+                  No milk records found. New records will appear here once recorded by the manager.
+                </td>
+              </tr>
+            ) : (
+              records.map(record => (
+                <tr key={record._id}>
+                  <td>{new Date(record.date).toLocaleDateString('en-GB')}</td>
+                  <td className="amount">
+                    {record.firstCollection ? 
+                      <div className="collection-entry">
+                        <span className="recorded">{record.firstCollection.amount.toFixed(1)} L</span>
+                        <small>{new Date(record.firstCollection.recordedAt).toLocaleTimeString()}</small>
+                      </div> : 
+                      <span className="not-recorded">Not yet recorded</span>
+                    }
+                  </td>
+                  <td className="amount">
+                    {record.secondCollection ? 
+                      <div className="collection-entry">
+                        <span className="recorded">{record.secondCollection.amount.toFixed(1)} L</span>
+                        <small>{new Date(record.secondCollection.recordedAt).toLocaleTimeString()}</small>
+                      </div> : 
+                      <span className="not-recorded">Not yet recorded</span>
+                    }
+                  </td>
+                  <td className="total">
+                    {((record.firstCollection?.amount || 0) + (record.secondCollection?.amount || 0)).toFixed(1)} L
+                  </td>
+                  <td className="rate">
+                    {record.ratePerLiter ? record.ratePerLiter.toFixed(2) : '0.00'}
+                  </td>
+                  <td className="amount-total">
+                    {(((record.firstCollection?.amount || 0) + (record.secondCollection?.amount || 0)) * (record.ratePerLiter || 0)).toFixed(2)}
+                  </td>
+                  <td className="recorder">
+                    {record.recordedBy ? record.recordedBy.name : 'System'}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+          {records.length > 0 && (
+            <tfoot>
+              <tr>
+                <td colSpan="3" className="summary-label">Total for displayed period:</td>
+                <td className="total">
+                  {records.reduce((sum, record) => 
+                    sum + (record.firstCollection?.amount || 0) + (record.secondCollection?.amount || 0), 0
+                  ).toFixed(1)} L
+                </td>
+                <td></td>
+                <td className="amount-total">
+                  {records.reduce((sum, record) => 
+                    sum + ((record.firstCollection?.amount || 0) + (record.secondCollection?.amount || 0)) * (record.ratePerLiter || 0), 0
+                  ).toFixed(2)}
+                </td>
+                <td></td>
+              </tr>
+            </tfoot>
+          )}
+        </table>
+      </div>
+    </div>
+  );
+}

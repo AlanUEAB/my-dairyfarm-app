@@ -1,0 +1,1317 @@
+import React, { useState, useEffect } from 'react';import React, { useState, useEffect } from 'react';import React, { useState, useEffect } from 'react';import React, { useState, useEffect } from 'react';import React, { useState, useEffect } from 'react';import React, { useState, useEffect } from 'react';
+
+import api from '../../api';
+
+import api from '../../api';
+
+function AdminPaymentManagement() {
+
+  const [payments, setPayments] = useState([]);import api from '../../api';
+
+  const [shops, setShops] = useState([]);
+
+  const [loading, setLoading] = useState(false);function AdminPaymentManagement() {
+
+  const [processing, setProcessing] = useState(false);
+
+  const [selectedShop, setSelectedShop] = useState('');  const [payments, setPayments] = useState([]);import api from '../../api';
+
+  const [selectedStatus, setSelectedStatus] = useState('');
+
+  const [dateRange, setDateRange] = useState({  const [shops, setShops] = useState([]);
+
+    startDate: '',
+
+    endDate: ''  const [loading, setLoading] = useState(false);function AdminPaymentManagement() {
+
+  });
+
+  const [processing, setProcessing] = useState(false);
+
+  useEffect(() => {
+
+    fetchShops();  const [selectedShop, setSelectedShop] = useState('');  const [payments, setPayments] = useState([]);import '../payments.css';import api from '../../api';import api from '../../api';
+
+    fetchPayments();
+
+  }, []);  const [selectedStatus, setSelectedStatus] = useState('');
+
+  const [dateRange, setDateRange] = useState({  const [shops, setShops] = useState([]);
+
+    startDate: '',
+
+    endDate: ''  const [loading, setLoading] = useState(false);
+
+  });
+
+  const [processing, setProcessing] = useState(false);
+
+  useEffect(() => {
+
+    fetchShops();  const [selectedShop, setSelectedShop] = useState('');function AdminPaymentManagement() {import '../payments.css';import '../payments.css';
+
+    fetchPayments();
+
+  }, []);  const [selectedStatus, setSelectedStatus] = useState('');
+
+
+
+  const fetchShops = async () => {  const [dateRange, setDateRange] = useState({  const [payments, setPayments] = useState([]);
+
+    try {
+
+      const res = await api.get('/api/shops');    startDate: '',
+
+      setShops(res.data || []);
+
+    } catch (error) {    endDate: ''  const [shops, setShops] = useState([]);
+
+      console.error('Error fetching shops:', error);
+
+      alert(error.response?.data?.message || error.message || 'Failed to fetch shops');  });
+
+    }
+
+  };  const [selectedShop, setSelectedShop] = useState('');
+
+
+
+  const fetchPayments = async () => {  useEffect(() => {
+
+    setLoading(true);
+
+    try {    fetchShops();  const [selectedStatus, setSelectedStatus] = useState('');function AdminPaymentManagement() {function AdminPaymentManagement() {
+
+      // Build query parameters
+
+      const params = new URLSearchParams();    fetchPayments();
+
+      if (selectedShop) params.append('shopId', selectedShop);
+
+      if (selectedStatus) params.append('status', selectedStatus);  }, []);  const [loading, setLoading] = useState(false);
+
+      if (dateRange.startDate) params.append('startDate', dateRange.startDate);
+
+      if (dateRange.endDate) params.append('endDate', dateRange.endDate);
+
+
+
+      const res = await api.get(`/api/payments?${params.toString()}`);  const fetchShops = async () => {  const [processing, setProcessing] = useState(false);  const [payments, setPayments] = useState([]);  const [payments, setPayments] = useState([]);
+
+      setPayments(res.data || []);
+
+    } catch (error) {    try {
+
+      console.error('Error fetching payments:', error);
+
+      alert(error.response?.data?.message || error.message || 'Failed to fetch payments');      const res = await api.get('/api/shops');  const [dateRange, setDateRange] = useState({ startDate: '', endDate: '' });
+
+    } finally {
+
+      setLoading(false);      setShops(res.data || []);
+
+    }
+
+  };    } catch (error) {  const [shops, setShops] = useState([]);  const [shops, setShops] = useState([]);
+
+
+
+  const handleProcessTransfer = async (payment) => {      console.error('Error fetching shops:', error);
+
+    if (processing) return;
+
+          alert(error.response?.data?.message || error.message || 'Failed to fetch shops');  useEffect(() => {
+
+    const method = payment.paymentMethod || payment.method || 'mpesa';
+
+    const reference = window.prompt('Enter transaction reference (e.g., MPESA confirmation code)');    }
+
+    
+
+    if (reference === null) {  };    fetchShops();  const [selectedShop, setSelectedShop] = useState('');  const [selectedShop, setSelectedShop] = useState('');
+
+      setProcessing(false);
+
+      return;
+
+    }
+
+  const fetchPayments = async () => {    fetchPayments();
+
+    setProcessing(true);
+
+    try {    setLoading(true);
+
+      await api.post(`/api/payments/${payment._id}/initiate`, {
+
+        method,    try {  }, []);  const [selectedStatus, setSelectedStatus] = useState('');  const [selectedStatus, setSelectedStatus] = useState('');
+
+        transactionReference: reference
+
+      });      // Build query parameters
+
+
+
+      alert('Payment processed successfully.');      const params = new URLSearchParams();
+
+      fetchPayments();
+
+    } catch (err) {      if (selectedShop) params.append('shopId', selectedShop);
+
+      console.error('Error processing payment:', err);
+
+      alert(err.response?.data?.message || err.message || 'Failed to process payment');      if (selectedStatus) params.append('status', selectedStatus);  const fetchShops = async () => {  const [loading, setLoading] = useState(false);  const [loading, setLoading] = useState(false);
+
+    } finally {
+
+      setProcessing(false);      if (dateRange.startDate) params.append('startDate', dateRange.startDate);
+
+    }
+
+  };      if (dateRange.endDate) params.append('endDate', dateRange.endDate);    try {
+
+
+
+  const handleFilter = (e) => {
+
+    e.preventDefault();
+
+    fetchPayments();      const res = await api.get(`/api/payments?${params.toString()}`);      const res = await api.get('/api/shops');  const [processing, setProcessing] = useState(false);  const [processing, setProcessing] = useState(false);
+
+  };
+
+      setPayments(res.data || []);
+
+  const formatDate = (dateString) => {
+
+    return new Date(dateString).toLocaleDateString();    } catch (error) {      setShops(res.data || []);
+
+  };
+
+      console.error('Error fetching payments:', error);
+
+  const formatCurrency = (amount) => {
+
+    return `KSH ${Number(amount || 0).toLocaleString(undefined, {      alert(error.response?.data?.message || error.message || 'Failed to fetch payments');    } catch (error) {  const [dateRange, setDateRange] = useState({ startDate: '', endDate: '' });  const [dateRange, setDateRange] = useState({ startDate: '', endDate: '' });
+
+      minimumFractionDigits: 2,
+
+      maximumFractionDigits: 2    } finally {
+
+    })}`;
+
+  };      setLoading(false);      console.error('Error fetching shops:', error);
+
+
+
+  const getStatusBadgeClass = (status) => {    }
+
+    const baseClasses = 'px-2 py-1 rounded-full text-xs font-medium';
+
+    switch (status?.toLowerCase()) {  };    }
+
+      case 'pending':
+
+        return `${baseClasses} bg-yellow-100 text-yellow-800`;
+
+      case 'approved':
+
+        return `${baseClasses} bg-blue-100 text-blue-800`;  const handleProcessTransfer = async (payment) => {  };
+
+      case 'processing':
+
+        return `${baseClasses} bg-purple-100 text-purple-800`;    if (processing) return;
+
+      case 'confirmed':
+
+        return `${baseClasses} bg-green-100 text-green-800`;      useEffect(() => {  useEffect(() => {
+
+      case 'rejected':
+
+        return `${baseClasses} bg-red-100 text-red-800`;    const method = payment.paymentMethod || payment.method || 'mpesa';
+
+      default:
+
+        return `${baseClasses} bg-gray-100 text-gray-800`;    const reference = window.prompt('Enter transaction reference (e.g., MPESA confirmation code)');  const fetchPayments = async () => {
+
+    }
+
+  };    
+
+
+
+  return (    if (reference === null) {    setLoading(true);    fetchShops();    fetchShops();
+
+    <div className="p-4 max-w-7xl mx-auto">
+
+      <div className="flex justify-between items-center mb-6">      setProcessing(false);
+
+        <h2 className="text-2xl font-bold text-gray-800">Payment Management</h2>
+
+        {loading && <div className="text-blue-600">Loading...</div>}      return;    try {
+
+      </div>
+
+    }
+
+      <form onSubmit={handleFilter} className="bg-white p-4 rounded-lg shadow-sm mb-8">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">      let path = '/api/payments';    fetchPayments();    fetchPayments();
+
+          <div>
+
+            <label className="block mb-2 font-medium text-gray-700">Shop</label>    setProcessing(true);
+
+            <select
+
+              value={selectedShop}    try {      const params = new URLSearchParams();
+
+              onChange={(e) => setSelectedShop(e.target.value)}
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"      await api.post(`/api/payments/${payment._id}/initiate`, {
+
+            >
+
+              <option value="">All Shops</option>        method,      if (selectedShop) params.append('shopId', selectedShop);  }, []);  }, []);
+
+              {shops.map(shop => (
+
+                <option key={shop._id} value={shop._id}>        transactionReference: reference
+
+                  {shop.name}
+
+                </option>      });      if (selectedStatus) params.append('status', selectedStatus);
+
+              ))}
+
+            </select>
+
+          </div>
+
+      alert('Payment processed successfully.');      if (dateRange.startDate) params.append('startDate', dateRange.startDate);
+
+          <div>
+
+            <label className="block mb-2 font-medium text-gray-700">Payment Status</label>      fetchPayments();
+
+            <select
+
+              value={selectedStatus}    } catch (err) {      if (dateRange.endDate) params.append('endDate', dateRange.endDate);
+
+              onChange={(e) => setSelectedStatus(e.target.value)}
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"      console.error('Error processing payment:', err);
+
+            >
+
+              <option value="">All Statuses</option>      alert(err.response?.data?.message || err.message || 'Failed to process payment');      const query = params.toString();  const fetchShops = async () => {  const fetchShops = async () => {
+
+              <option value="pending">Pending</option>
+
+              <option value="approved">Approved</option>    } finally {
+
+              <option value="processing">Processing</option>
+
+              <option value="confirmed">Confirmed</option>      setProcessing(false);      if (query) path = `${path}?${query}`;
+
+              <option value="rejected">Rejected</option>
+
+            </select>    }
+
+          </div>
+
+  };    try {    try {
+
+          <div>
+
+            <label className="block mb-2 font-medium text-gray-700">Start Date</label>
+
+            <input
+
+              type="date"  const handleFilter = (e) => {      const res = await api.get(path);
+
+              value={dateRange.startDate}
+
+              onChange={(e) => setDateRange({ ...dateRange, startDate: e.target.value })}    e.preventDefault();
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"
+
+            />    fetchPayments();      setPayments(res.data || []);      const res = await api.get('/admin/shops');      const res = await api.get('/admin/shops');
+
+          </div>
+
+  };
+
+          <div>
+
+            <label className="block mb-2 font-medium text-gray-700">End Date</label>    } catch (error) {
+
+            <input
+
+              type="date"  const formatDate = (dateString) => {
+
+              value={dateRange.endDate}
+
+              onChange={(e) => setDateRange({ ...dateRange, endDate: e.target.value })}    return new Date(dateString).toLocaleDateString();      console.error('Error fetching payments:', error);      setShops(res.data || []);      setShops(res.data || []);
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"
+
+            />  };
+
+          </div>
+
+        </div>      alert((error.body && error.body.message) || error.message || 'Error fetching payments');
+
+
+
+        <div className="mt-4">  const formatCurrency = (amount) => {
+
+          <button
+
+            type="submit"    return `KSH ${Number(amount || 0).toLocaleString(undefined, {    } finally {    } catch (error) {    } catch (error) {
+
+            disabled={loading}
+
+            className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"      minimumFractionDigits: 2,
+
+          >
+
+            {loading ? 'Loading...' : 'Filter Payments'}      maximumFractionDigits: 2      setLoading(false);
+
+          </button>
+
+        </div>    })}`;
+
+      </form>
+
+  };    }      console.error('Error fetching shops:', error);      console.error('Error fetching shops:', error);
+
+      <div className="bg-white rounded-lg shadow overflow-hidden">
+
+        <div className="overflow-x-auto">
+
+          <table className="min-w-full divide-y divide-gray-200">
+
+            <thead className="bg-gray-50">  const getStatusBadgeClass = (status) => {  };
+
+              <tr>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>    const baseClasses = 'px-2 py-1 rounded-full text-xs font-medium';
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Shop</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Farmer</th>    switch (status?.toLowerCase()) {    }    }
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>      case 'pending':
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>        return `${baseClasses} bg-yellow-100 text-yellow-800`;  const handleFilter = (e) => {
+
+              </tr>
+
+            </thead>      case 'approved':
+
+            <tbody className="bg-white divide-y divide-gray-200">
+
+              {payments.map(payment => (        return `${baseClasses} bg-blue-100 text-blue-800`;    e.preventDefault();  };  };
+
+                <tr key={payment._id} className="hover:bg-gray-50">
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">      case 'processing':
+
+                    {formatDate(payment.date || payment.periodStart || payment.createdAt)}
+
+                  </td>        return `${baseClasses} bg-purple-100 text-purple-800`;    fetchPayments();
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                    {payment.shopId?.name || 'N/A'}      case 'confirmed':
+
+                  </td>
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">        return `${baseClasses} bg-green-100 text-green-800`;  };
+
+                    {payment.farmerId ? (
+
+                      <div>      case 'rejected':
+
+                        <div>{`${payment.farmerId.firstName || ''} ${payment.farmerId.lastName || ''}`}</div>
+
+                        <div className="text-xs text-gray-500">{payment.farmerId.phoneNumber}</div>        return `${baseClasses} bg-red-100 text-red-800`;
+
+                      </div>
+
+                    ) : 'N/A'}      default:
+
+                  </td>
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">        return `${baseClasses} bg-gray-100 text-gray-800`;  const handleProcessTransfer = async (payment) => {  const fetchPayments = async () => {  const fetchPayments = async () => {
+
+                    {formatCurrency(payment.totalAmount || payment.amount)}
+
+                  </td>    }
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                    {(payment.paymentMethod || payment.method || '').toUpperCase()}  };    if (processing) return;
+
+                  </td>
+
+                  <td className="px-6 py-4 whitespace-nowrap">
+
+                    <span className={getStatusBadgeClass(payment.status)}>
+
+                      {payment.status?.toUpperCase()}  return (    setProcessing(true);    setLoading(true);    setLoading(true);
+
+                    </span>
+
+                  </td>    <div className="p-4 max-w-7xl mx-auto">
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                    {payment.status === 'approved' && ['mpesa', 'bank'].includes((payment.paymentMethod || payment.method || '').toLowerCase()) && (      <div className="flex justify-between items-center mb-6">    
+
+                      <button
+
+                        onClick={() => handleProcessTransfer(payment)}        <h2 className="text-2xl font-bold text-gray-800">Payment Management</h2>
+
+                        disabled={processing}
+
+                        className="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-5 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"        {loading && <div className="text-blue-600">Loading...</div>}    try {    try {    try {
+
+                      >
+
+                        {processing ? 'Processing...' : 'Process Transfer'}      </div>
+
+                      </button>
+
+                    )}      const method = payment.paymentMethod || payment.method || 'mpesa';
+
+                    {payment.status === 'confirmed' && payment.transactionReference && (
+
+                      <div className="text-sm">      <form onSubmit={handleFilter} className="bg-white p-4 rounded-lg shadow-sm mb-8">
+
+                        <span className="text-green-600 font-medium">✓ Paid</span>
+
+                        <span className="text-gray-500 ml-2">({payment.transactionReference})</span>        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">      const reference = window.prompt('Enter transaction reference (e.g., MPESA confirmation code)');      let path = '/admin/payments';      let path = '/admin/payments';
+
+                      </div>
+
+                    )}          <div>
+
+                  </td>
+
+                </tr>            <label className="block mb-2 font-medium text-gray-700">Shop</label>      
+
+              ))}
+
+              {payments.length === 0 && (            <select
+
+                <tr>
+
+                  <td colSpan="7" className="px-6 py-4 text-center text-gray-500">              value={selectedShop}      if (reference === null) {      const params = new URLSearchParams();      const params = new URLSearchParams();
+
+                    {loading ? 'Loading payments...' : 'No payments found matching the criteria'}
+
+                  </td>              onChange={(e) => setSelectedShop(e.target.value)}
+
+                </tr>
+
+              )}              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"        setProcessing(false);
+
+            </tbody>
+
+          </table>            >
+
+        </div>
+
+      </div>              <option value="">All Shops</option>        return;      if (selectedShop) params.append('shopId', selectedShop);      if (selectedShop) params.append('shopId', selectedShop);
+
+    </div>
+
+  );              {shops.map(shop => (
+
+}
+
+                <option key={shop._id} value={shop._id}>      }
+
+export default AdminPaymentManagement;
+                  {shop.name}
+
+                </option>      if (selectedStatus) params.append('status', selectedStatus);      if (selectedStatus) params.append('status', selectedStatus);
+
+              ))}
+
+            </select>      await api.put(`/api/payments/${payment._id}/initiate`, {
+
+          </div>
+
+        method,      if (dateRange.startDate) params.append('startDate', dateRange.startDate);      if (dateRange.startDate) params.append('startDate', dateRange.startDate);
+
+          <div>
+
+            <label className="block mb-2 font-medium text-gray-700">Payment Status</label>        transactionReference: reference
+
+            <select
+
+              value={selectedStatus}      });      if (dateRange.endDate) params.append('endDate', dateRange.endDate);      if (dateRange.endDate) params.append('endDate', dateRange.endDate);
+
+              onChange={(e) => setSelectedStatus(e.target.value)}
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"
+
+            >
+
+              <option value="">All Statuses</option>      alert('Payment processed successfully. Notifications sent to manager and farmer.');      const query = params.toString();      const query = params.toString();
+
+              <option value="pending">Pending</option>
+
+              <option value="approved">Approved</option>      fetchPayments();
+
+              <option value="processing">Processing</option>
+
+              <option value="confirmed">Confirmed</option>    } catch (err) {      if (query) path = `${path}?${query}`;      if (query) path = `${path}?${query}`;
+
+              <option value="rejected">Rejected</option>
+
+            </select>      console.error('Error processing payment:', err);
+
+          </div>
+
+      alert(err.response?.data?.message || err.message || 'Failed to process payment');
+
+          <div>
+
+            <label className="block mb-2 font-medium text-gray-700">Start Date</label>    } finally {
+
+            <input
+
+              type="date"      setProcessing(false);      const res = await api.get(path);      const res = await api.get(path);
+
+              value={dateRange.startDate}
+
+              onChange={(e) => setDateRange({ ...dateRange, startDate: e.target.value })}    }
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"
+
+            />  };      setPayments(res.data || []);      setPayments(res.data || []);
+
+          </div>
+
+
+
+          <div>
+
+            <label className="block mb-2 font-medium text-gray-700">End Date</label>  const formatDate = (dateString) => {    } catch (error) {    } catch (error) {
+
+            <input
+
+              type="date"    return new Date(dateString).toLocaleDateString();
+
+              value={dateRange.endDate}
+
+              onChange={(e) => setDateRange({ ...dateRange, endDate: e.target.value })}  };      console.error('Error fetching payments:', error);      console.error('Error fetching payments:', error);
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"
+
+            />
+
+          </div>
+
+        </div>  const formatCurrency = (amount) => {      alert((error.body && error.body.message) || error.message || 'Error fetching payments');      alert((error.body && error.body.message) || error.message || 'Error fetching payments');
+
+
+
+        <div className="mt-4">    return `KSH ${Number(amount || 0).toLocaleString(undefined, {
+
+          <button
+
+            type="submit"      minimumFractionDigits: 2,    } finally {    } finally {
+
+            disabled={loading}
+
+            className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"      maximumFractionDigits: 2
+
+          >
+
+            {loading ? 'Loading...' : 'Filter Payments'}    })}`;      setLoading(false);      setLoading(false);
+
+          </button>
+
+        </div>  };
+
+      </form>
+
+    }    }
+
+      <div className="bg-white rounded-lg shadow overflow-hidden">
+
+        <div className="overflow-x-auto">  const getStatusBadgeClass = (status) => {
+
+          <table className="min-w-full divide-y divide-gray-200">
+
+            <thead className="bg-gray-50">    const baseClasses = 'px-2 py-1 rounded-full text-xs font-medium';  };  };
+
+              <tr>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>    switch (status?.toLowerCase()) {
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Shop</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Farmer</th>      case 'pending':
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>        return `${baseClasses} bg-yellow-100 text-yellow-800`;
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>      case 'approved':  const handleFilter = (e) => {  const handleFilter = (e) => { e.preventDefault(); fetchPayments(); };
+
+              </tr>
+
+            </thead>        return `${baseClasses} bg-blue-100 text-blue-800`;
+
+            <tbody className="bg-white divide-y divide-gray-200">
+
+              {payments.map(payment => (      case 'processing':    e.preventDefault();
+
+                <tr key={payment._id} className="hover:bg-gray-50">
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">        return `${baseClasses} bg-purple-100 text-purple-800`;
+
+                    {formatDate(payment.date || payment.periodStart || payment.createdAt)}
+
+                  </td>      case 'confirmed':    fetchPayments();  const handleProcessTransfer = async (payment) => {
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                    {payment.shopId?.name || 'N/A'}        return `${baseClasses} bg-green-100 text-green-800`;
+
+                  </td>
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">      case 'rejected':  };    if (processing) return;
+
+                    {payment.farmerId ? (
+
+                      <div>        return `${baseClasses} bg-red-100 text-red-800`;
+
+                        <div>{`${payment.farmerId.firstName || ''} ${payment.farmerId.lastName || ''}`}</div>
+
+                        <div className="text-xs text-gray-500">{payment.farmerId.phoneNumber}</div>      default:    setProcessing(true);
+
+                      </div>
+
+                    ) : 'N/A'}        return `${baseClasses} bg-gray-100 text-gray-800`;
+
+                  </td>
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">    }  const handleProcessTransfer = async (payment) => {    
+
+                    {formatCurrency(payment.totalAmount || payment.amount)}
+
+                  </td>  };
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                    {(payment.paymentMethod || payment.method || '').toUpperCase()}    if (processing) return;    try {
+
+                  </td>
+
+                  <td className="px-6 py-4 whitespace-nowrap">  return (
+
+                    <span className={getStatusBadgeClass(payment.status)}>
+
+                      {payment.status?.toUpperCase()}    <div className="p-4 max-w-7xl mx-auto">    setProcessing(true);      const method = payment.paymentMethod || payment.method || 'mpesa';
+
+                    </span>
+
+                  </td>      <div className="flex justify-between items-center mb-6">
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                    {payment.status === 'approved' && ['mpesa', 'bank'].includes((payment.paymentMethod || payment.method || '').toLowerCase()) && (        <h2 className="text-2xl font-bold text-gray-800">Payment Management</h2>          const reference = window.prompt('Enter transaction reference (e.g., MPESA confirmation code)');
+
+                      <button
+
+                        onClick={() => handleProcessTransfer(payment)}        {loading && <div className="text-blue-600">Loading...</div>}
+
+                        disabled={processing}
+
+                        className="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-5 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"      </div>    try {      
+
+                      >
+
+                        {processing ? 'Processing...' : 'Process Transfer'}
+
+                      </button>
+
+                    )}      <form onSubmit={handleFilter} className="bg-white p-4 rounded-lg shadow-sm mb-8">      const method = payment.paymentMethod || payment.method || 'mpesa';      if (reference === null) {
+
+                    {payment.status === 'confirmed' && payment.transactionReference && (
+
+                      <div className="text-sm">        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                        <span className="text-green-600 font-medium">✓ Paid</span>
+
+                        <span className="text-gray-500 ml-2">({payment.transactionReference})</span>          <div>      const reference = window.prompt('Enter transaction reference (e.g., MPESA confirmation code)');        setProcessing(false);
+
+                      </div>
+
+                    )}            <label className="block mb-2 font-medium text-gray-700">Shop</label>
+
+                  </td>
+
+                </tr>            <select              return;
+
+              ))}
+
+              {payments.length === 0 && (              value={selectedShop}
+
+                <tr>
+
+                  <td colSpan="7" className="px-6 py-4 text-center text-gray-500">              onChange={(e) => setSelectedShop(e.target.value)}      if (reference === null) {      }
+
+                    {loading ? 'Loading payments...' : 'No payments found matching the criteria'}
+
+                  </td>              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"
+
+                </tr>
+
+              )}            >        setProcessing(false);
+
+            </tbody>
+
+          </table>              <option value="">All Shops</option>
+
+        </div>
+
+      </div>              {shops.map(shop => (        return;      await api.put(`/admin/payments/${payment._id}/process`, {
+
+    </div>
+
+  );                <option key={shop._id} value={shop._id}>
+
+}
+
+                  {shop.name}      }        method,
+
+export default AdminPaymentManagement;
+                </option>
+
+              ))}        transactionReference: reference
+
+            </select>
+
+          </div>      await api.put(`/admin/payments/${payment._id}/process`, {      });
+
+
+
+          <div>        method,
+
+            <label className="block mb-2 font-medium text-gray-700">Payment Status</label>
+
+            <select        transactionReference: reference      alert('Payment processed successfully. Notifications sent to manager and farmer.');
+
+              value={selectedStatus}
+
+              onChange={(e) => setSelectedStatus(e.target.value)}      });      fetchPayments();
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"
+
+            >    } catch (err) {
+
+              <option value="">All Statuses</option>
+
+              <option value="pending">Pending</option>      alert('Payment processed successfully. Notifications sent to manager and farmer.');      console.error('Error processing payment:', err);
+
+              <option value="approved">Approved</option>
+
+              <option value="processing">Processing</option>      fetchPayments();      alert(err.response?.data?.message || err.message || 'Failed to process payment');
+
+              <option value="confirmed">Confirmed</option>
+
+              <option value="rejected">Rejected</option>    } catch (err) {    } finally {
+
+            </select>
+
+          </div>      console.error('Error processing payment:', err);      setProcessing(false);
+
+
+
+          <div>      alert(err.response?.data?.message || err.message || 'Failed to process payment');    }
+
+            <label className="block mb-2 font-medium text-gray-700">Start Date</label>
+
+            <input    } finally {  };
+
+              type="date"
+
+              value={dateRange.startDate}      setProcessing(false);
+
+              onChange={(e) => setDateRange({ ...dateRange, startDate: e.target.value })}
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"    }  const formatDate = (dateString) => {
+
+            />
+
+          </div>  };    return new Date(dateString).toLocaleDateString();
+
+
+
+          <div>  };
+
+            <label className="block mb-2 font-medium text-gray-700">End Date</label>
+
+            <input  const formatDate = (dateString) => {
+
+              type="date"
+
+              value={dateRange.endDate}    return new Date(dateString).toLocaleDateString();  const formatCurrency = (amount) => {
+
+              onChange={(e) => setDateRange({ ...dateRange, endDate: e.target.value })}
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"  };    return `KSH ${Number(amount || 0).toLocaleString(undefined, {
+
+            />
+
+          </div>      minimumFractionDigits: 2,
+
+        </div>
+
+  const formatCurrency = (amount) => {      maximumFractionDigits: 2
+
+        <div className="mt-4">
+
+          <button    return `KSH ${Number(amount || 0).toLocaleString(undefined, {    })}`;
+
+            type="submit"
+
+            disabled={loading}      minimumFractionDigits: 2,  };
+
+            className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+
+          >      maximumFractionDigits: 2
+
+            {loading ? 'Loading...' : 'Filter Payments'}
+
+          </button>    })}`;  const getStatusBadgeClass = (status) => {
+
+        </div>
+
+      </form>  };    const baseClasses = 'px-2 py-1 rounded-full text-xs font-medium';
+
+
+
+      <div className="bg-white rounded-lg shadow overflow-hidden">    switch (status?.toLowerCase()) {
+
+        <div className="overflow-x-auto">
+
+          <table className="min-w-full divide-y divide-gray-200">  const getStatusBadgeClass = (status) => {      case 'pending':
+
+            <thead className="bg-gray-50">
+
+              <tr>    const baseClasses = 'px-2 py-1 rounded-full text-xs font-medium';        return `${baseClasses} bg-yellow-100 text-yellow-800`;
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Shop</th>    switch (status?.toLowerCase()) {      case 'approved':
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Farmer</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>      case 'pending':        return `${baseClasses} bg-blue-100 text-blue-800`;
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>        return `${baseClasses} bg-yellow-100 text-yellow-800`;      case 'processing':
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+
+              </tr>      case 'approved':        return `${baseClasses} bg-purple-100 text-purple-800`;
+
+            </thead>
+
+            <tbody className="bg-white divide-y divide-gray-200">        return `${baseClasses} bg-blue-100 text-blue-800`;      case 'confirmed':
+
+              {payments.map(payment => (
+
+                <tr key={payment._id} className="hover:bg-gray-50">      case 'processing':        return `${baseClasses} bg-green-100 text-green-800`;
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                    {formatDate(payment.date || payment.periodStart || payment.createdAt)}        return `${baseClasses} bg-purple-100 text-purple-800`;      case 'rejected':
+
+                  </td>
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">      case 'confirmed':        return `${baseClasses} bg-red-100 text-red-800`;
+
+                    {payment.shopId?.name || 'N/A'}
+
+                  </td>        return `${baseClasses} bg-green-100 text-green-800`;      default:
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                    {payment.farmerId ? (      case 'rejected':        return `${baseClasses} bg-gray-100 text-gray-800`;
+
+                      <div>
+
+                        <div>{`${payment.farmerId.firstName || ''} ${payment.farmerId.lastName || ''}`}</div>        return `${baseClasses} bg-red-100 text-red-800`;    }
+
+                        <div className="text-xs text-gray-500">{payment.farmerId.phoneNumber}</div>
+
+                      </div>      default:  };
+
+                    ) : 'N/A'}
+
+                  </td>        return `${baseClasses} bg-gray-100 text-gray-800`;
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+
+                    {formatCurrency(payment.totalAmount || payment.amount)}    }  return (
+
+                  </td>
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">  };    <div className="p-4">
+
+                    {(payment.paymentMethod || payment.method || '').toUpperCase()}
+
+                  </td>      <h2 className="text-2xl mb-4">Payment Management</h2>
+
+                  <td className="px-6 py-4 whitespace-nowrap">
+
+                    <span className={getStatusBadgeClass(payment.status)}>  return (
+
+                      {payment.status?.toUpperCase()}
+
+                    </span>    <div className="p-4 max-w-7xl mx-auto">      <form onSubmit={handleFilter} className="mb-8 flex flex-wrap gap-4">
+
+                  </td>
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">      <div className="flex justify-between items-center mb-6">        <div className="min-w-[250px] flex-1">
+
+                    {payment.status === 'approved' && ['mpesa', 'bank'].includes((payment.paymentMethod || payment.method || '').toLowerCase()) && (
+
+                      <button        <h2 className="text-2xl font-bold text-gray-800">Payment Management</h2>          <label className="block mb-2 font-medium">Shop</label>
+
+                        onClick={() => handleProcessTransfer(payment)}
+
+                        disabled={processing}        {loading && <div className="text-blue-600">Loading...</div>}          <select
+
+                        className="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-5 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+
+                      >      </div>            value={selectedShop}
+
+                        {processing ? 'Processing...' : 'Process Transfer'}
+
+                      </button>            onChange={(e) => setSelectedShop(e.target.value)}
+
+                    )}
+
+                    {payment.status === 'confirmed' && payment.transactionReference && (      <form onSubmit={handleFilter} className="bg-white p-4 rounded-lg shadow-sm mb-8">            className="w-full p-2 border rounded bg-white"
+
+                      <div className="text-sm">
+
+                        <span className="text-green-600 font-medium">✓ Paid</span>        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">          >
+
+                        <span className="text-gray-500 ml-2">({payment.transactionReference})</span>
+
+                      </div>          <div>            <option value="">All Shops</option>
+
+                    )}
+
+                  </td>            <label className="block mb-2 font-medium text-gray-700">Shop</label>            {shops.map(shop => (
+
+                </tr>
+
+              ))}            <select              <option key={shop._id} value={shop._id}>
+
+              {payments.length === 0 && (
+
+                <tr>              value={selectedShop}                {shop.name}
+
+                  <td colSpan="7" className="px-6 py-4 text-center text-gray-500">
+
+                    {loading ? 'Loading payments...' : 'No payments found matching the criteria'}              onChange={(e) => setSelectedShop(e.target.value)}              </option>
+
+                  </td>
+
+                </tr>              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"            ))}
+
+              )}
+
+            </tbody>            >          </select>
+
+          </table>
+
+        </div>              <option value="">All Shops</option>        </div>
+
+      </div>
+
+    </div>              {shops.map(shop => (
+
+  );
+
+}                <option key={shop._id} value={shop._id}>        <div className="min-w-[200px] flex-1">
+
+
+
+export default AdminPaymentManagement;                  {shop.name}          <label className="block mb-2 font-medium">Payment Status</label>
+
+                </option>          <select
+
+              ))}            value={selectedStatus}
+
+            </select>            onChange={(e) => setSelectedStatus(e.target.value)}
+
+          </div>            className="w-full p-2 border rounded bg-white"
+
+          >
+
+          <div>            <option value="">All Statuses</option>
+
+            <label className="block mb-2 font-medium text-gray-700">Payment Status</label>            <option value="pending">Pending</option>
+
+            <select            <option value="approved">Approved</option>
+
+              value={selectedStatus}            <option value="processing">Processing</option>
+
+              onChange={(e) => setSelectedStatus(e.target.value)}            <option value="confirmed">Confirmed</option>
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"            <option value="rejected">Rejected</option>
+
+            >          </select>
+
+              <option value="">All Statuses</option>        </div>
+
+              <option value="pending">Pending</option>
+
+              <option value="approved">Approved</option>        <div className="min-w-[200px] flex-1">
+
+              <option value="processing">Processing</option>          <label className="block mb-2 font-medium">Start Date</label>
+
+              <option value="confirmed">Confirmed</option>          <input
+
+              <option value="rejected">Rejected</option>            type="date"
+
+            </select>            value={dateRange.startDate}
+
+          </div>            onChange={(e) => setDateRange({ ...dateRange, startDate: e.target.value })}
+
+            className="w-full p-2 border rounded bg-white"
+
+          <div>          />
+
+            <label className="block mb-2 font-medium text-gray-700">Start Date</label>        </div>
+
+            <input
+
+              type="date"        <div className="min-w-[200px] flex-1">
+
+              value={dateRange.startDate}          <label className="block mb-2 font-medium">End Date</label>
+
+              onChange={(e) => setDateRange({ ...dateRange, startDate: e.target.value })}          <input
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"            type="date"
+
+            />            value={dateRange.endDate}
+
+          </div>            onChange={(e) => setDateRange({ ...dateRange, endDate: e.target.value })}
+
+            className="w-full p-2 border rounded bg-white"
+
+          <div>          />
+
+            <label className="block mb-2 font-medium text-gray-700">End Date</label>        </div>
+
+            <input
+
+              type="date"        <div className="flex items-end">
+
+              value={dateRange.endDate}          <button
+
+              onChange={(e) => setDateRange({ ...dateRange, endDate: e.target.value })}            type="submit"
+
+              className="w-full p-2 border rounded bg-white focus:ring-2 focus:ring-blue-500"            disabled={loading}
+
+            />            className="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
+
+          </div>          >
+
+        </div>            {loading ? 'Loading...' : 'Filter Payments'}
+
+          </button>
+
+        <div className="mt-4">        </div>
+
+          <button          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+
+            type="submit"        >
+
+            disabled={loading}          Filter Payments
+
+            className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"        </button>
+
+          >      </form>
+
+            {loading ? 'Loading...' : 'Filter Payments'}
+
+          </button>      <div className="bg-white rounded-lg shadow overflow-hidden">
+
+        </div>        <div className="overflow-x-auto">
+
+      </form>          <table className="min-w-full divide-y divide-gray-200">
+
+            <thead className="bg-gray-50">
+
+      <div className="bg-white rounded-lg shadow overflow-hidden">              <tr>
+
+        <div className="overflow-x-auto">                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+
+          <table className="min-w-full divide-y divide-gray-200">                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Shop</th>
+
+            <thead className="bg-gray-50">                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Farmer</th>
+
+              <tr>                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Shop</th>                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Farmer</th>                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>              </tr>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>            </thead>
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>            <tbody className="bg-white divide-y divide-gray-200">
+
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>              {payments.map(payment => (
+
+              </tr>                <tr key={payment._id} className="hover:bg-gray-50">
+
+            </thead>                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+            <tbody className="bg-white divide-y divide-gray-200">                    {formatDate(payment.date || payment.periodStart || payment.createdAt)}
+
+              {payments.map(payment => (                  </td>
+
+                <tr key={payment._id} className="hover:bg-gray-50">                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">                    {payment.shopId?.name || 'N/A'}
+
+                    {formatDate(payment.date || payment.periodStart || payment.createdAt)}                  </td>
+
+                  </td>                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">                    {payment.farmerId ? (
+
+                    {payment.shopId?.name || 'N/A'}                      <div>
+
+                  </td>                        <div>{`${payment.farmerId.firstName || ''} ${payment.farmerId.lastName || ''}`}</div>
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">                        <div className="text-xs text-gray-500">{payment.farmerId.phoneNumber}</div>
+
+                    {payment.farmerId ? (                      </div>
+
+                      <div>                    ) : 'N/A'}
+
+                        <div>{`${payment.farmerId.firstName || ''} ${payment.farmerId.lastName || ''}`}</div>                  </td>
+
+                        <div className="text-xs text-gray-500">{payment.farmerId.phoneNumber}</div>                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+
+                      </div>                    {formatCurrency(payment.totalAmount || payment.amount)}
+
+                    ) : 'N/A'}                  </td>
+
+                  </td>                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">                    {(payment.paymentMethod || payment.method || '').toUpperCase()}
+
+                    {formatCurrency(payment.totalAmount || payment.amount)}                  </td>
+
+                  </td>                  <td className="px-6 py-4 whitespace-nowrap">
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">                    <span className={getStatusBadgeClass(payment.status)}>
+
+                    {(payment.paymentMethod || payment.method || '').toUpperCase()}                      {payment.status?.toUpperCase()}
+
+                  </td>                    </span>
+
+                  <td className="px-6 py-4 whitespace-nowrap">                  </td>
+
+                    <span className={getStatusBadgeClass(payment.status)}>                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+
+                      {payment.status?.toUpperCase()}                    {payment.status === 'approved' && ['mpesa', 'bank'].includes((payment.paymentMethod || payment.method || '').toLowerCase()) && (
+
+                    </span>                      <button
+
+                  </td>                        onClick={() => handleProcessTransfer(payment)}
+
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">                        disabled={processing}
+
+                    {payment.status === 'approved' && ['mpesa', 'bank'].includes((payment.paymentMethod || payment.method || '').toLowerCase()) && (                        className="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-5 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+
+                      <button                      >
+
+                        onClick={() => handleProcessTransfer(payment)}                        {processing ? 'Processing...' : 'Process Transfer'}
+
+                        disabled={processing}                      </button>
+
+                        className="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-5 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"                    )}
+
+                      >                    {payment.status === 'confirmed' && payment.transactionReference && (
+
+                        {processing ? 'Processing...' : 'Process Transfer'}                      <div className="text-sm">
+
+                      </button>                        <span className="text-green-600 font-medium">✓ Paid</span>
+
+                    )}                        <span className="text-gray-500 ml-2">({payment.transactionReference})</span>
+
+                    {payment.status === 'confirmed' && payment.transactionReference && (                      </div>
+
+                      <div className="text-sm">                    )}
+
+                        <span className="text-green-600 font-medium">✓ Paid</span>                  </td>
+
+                        <span className="text-gray-500 ml-2">({payment.transactionReference})</span>                </tr>
+
+                      </div>              ))}
+
+                    )}              {payments.length === 0 && (
+
+                  </td>                <tr>
+
+                </tr>                  <td colSpan="7" className="px-6 py-4 text-center text-gray-500">
+
+              ))}                    {loading ? 'Loading payments...' : 'No payments found matching the criteria'}
+
+              {payments.length === 0 && (                  </td>
+
+                <tr>                </tr>
+
+                  <td colSpan="7" className="px-6 py-4 text-center text-gray-500">              )}
+
+                    {loading ? 'Loading payments...' : 'No payments found matching the criteria'}            </tbody>
+
+                  </td>          </table>
+
+                </tr>        </div>
+
+              )}      </div>
+
+            </tbody>    </div>
+
+          </table>  );
+
+        </div>}
+
+      </div>
+
+    </div>export default AdminPaymentManagement;
+  );
+}
+
+export default AdminPaymentManagement;
